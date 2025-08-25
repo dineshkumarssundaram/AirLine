@@ -1,0 +1,50 @@
+version: '3.8'
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+  service-registry:
+    image: airline/service-registry:prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+    restart: unless-stopped
+  config-server:
+    image: airline/config-server:prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+    restart: unless-stopped
+  api-gateway:
+    image: airline/api-gateway:prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+    ports:
+      - "80:8080"
+    restart: unless-stopped
+  user-service:
+    image: airline/user-service:prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+    restart: unless-stopped
+  flight-service:
+    image: airline/flight-service:prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+    restart: unless-stopped
+  booking-service:
+    image: airline/booking-service:prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+    restart: unless-stopped
+  payment-service:
+    image: airline/payment-service:prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+    restart: unless-stopped
+  notification-service:
+    image: airline/notification-service:prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+    restart: unless-stopped
+networks:
+  default:
+    driver: bridge

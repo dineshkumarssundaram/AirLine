@@ -1,0 +1,30 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: airline-platform-dev
+
+resources:
+- ../../base
+
+patches:
+- path: replicas-patch.yaml
+  target:
+    kind: Deployment
+    name: mysql-user
+
+configMapGenerator:
+- name: airline-config
+  behavior: merge
+  literals:
+  - ENVIRONMENT=development
+  - LOG_LEVEL=DEBUG
+  - SPRING_PROFILES_ACTIVE=dev
+
+secretGenerator:
+- name: airline-secrets
+  behavior: merge
+  literals:
+  - jwt-secret=dev-jwt-secret-key-change-in-production
+
+commonLabels:
+  environment: development

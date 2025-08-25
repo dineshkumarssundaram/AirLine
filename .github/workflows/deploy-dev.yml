@@ -1,0 +1,51 @@
+name: Deploy to Development
+
+on:
+  push:
+    branches: [ develop ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: development
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up kubectl
+      uses: azure/setup-kubectl@v3
+      with:
+        version: 'latest'
+    
+    - name: Configure kubectl
+      run: |
+        mkdir -p $HOME/.kube
+        echo "${{ secrets.KUBE_CONFIG_DEV }}" | base64 -d > $HOME/.kube/config
+        chmod 600 $HOME/.kube/config
+    
+    - name: Deploy to Kubernetes
+      run: |
+        kubectl apply -k infra/k8s/overlays/dev/
+    
+    - name: Wait for deployment
+      run: |
+        kubectl wait --for=condition=available --timeout=300s deployment/mysql-user -n airline-platform-dev
+        kubectl wait --for=condition=available --timeout=300s deployment/redis -n airline-platform-dev
+    
+    - name: Deploy services
+      run: |
+        # Deploy microservices
+        kubectl apply -f infra/k8s/base/service-registry-deployment.yaml
+        kubectl apply -f infra/k8s/base/config-server-deployment.yaml
+        kubectl apply -f infra/k8s/base/user-service-deployment.yaml
+        kubectl apply -f infra/k8s/base/flight-service-deployment.yaml
+        kubectl apply -f infra/k8s/base/booking-service-deployment.yaml
+        kubectl apply -f infra/k8s/base/payment-service-deployment.yaml
+        kubectl apply -f infra/k8s/base/notification-service-deployment.yaml
+        kubectl apply -f infra/k8s/base/api-gateway-deployment.yaml
+        kubectl apply -f infra/k8s/base/frontend-deployment.yaml
+    
+    - name: Verify deployment
+      run: |
+        kubectl get pods -n airline-platform-dev
+        kubectl get services -n airline-platform-dev

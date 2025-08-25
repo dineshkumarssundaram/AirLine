@@ -1,0 +1,76 @@
+type Query {
+  me: User
+  flight(code: ID!): Flight
+  searchFlights(from: String!, to: String!, date: String!): [Flight!]!
+  booking(pnr: ID!): Booking
+  myBookings: [Booking!]!
+}
+
+type Mutation {
+  register(name: String!, email: String!, password: String!): AuthPayload
+  login(email: String!, password: String!): AuthPayload
+  bookFlight(flightCode: ID!, passengers: Int!): Booking
+  cancelBooking(pnr: ID!): Booking
+  processPayment(bookingId: ID!, amount: Float!, paymentMethod: String!): Payment
+}
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  phone: String
+  roles: [String!]!
+  createdAt: String!
+}
+
+type Flight {
+  id: ID!
+  code: ID!
+  origin: String!
+  destination: String!
+  departAt: String!
+  arriveAt: String!
+  capacity: Int!
+  seatsLeft: Int!
+  price: Float!
+  status: String!
+}
+
+type Booking {
+  id: ID!
+  pnr: ID!
+  userId: ID!
+  flightCode: ID!
+  flight: Flight
+  status: String!
+  totalPrice: Float!
+  passengerCount: Int!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type Payment {
+  id: ID!
+  bookingId: ID!
+  amount: Float!
+  status: String!
+  paymentMethod: String!
+  providerRef: String
+  createdAt: String!
+}
+
+type AuthPayload {
+  token: String!
+  user: User!
+}
+
+type Notification {
+  id: ID!
+  userId: ID!
+  type: String!
+  title: String!
+  message: String!
+  status: String!
+  sentAt: String
+  createdAt: String!
+}

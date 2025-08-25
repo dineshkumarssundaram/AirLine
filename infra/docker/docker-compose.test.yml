@@ -1,0 +1,43 @@
+version: '3.8'
+services:
+  mysql-user:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: airline_user_test
+      MYSQL_USER: airline
+      MYSQL_PASSWORD: airline123
+    ports:
+      - "3336:3306"
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+  service-registry:
+    build:
+      context: ../../service-registry
+    environment:
+      SPRING_PROFILES_ACTIVE: test
+    depends_on:
+      - mysql-user
+  config-server:
+    build:
+      context: ../../config-server
+    environment:
+      SPRING_PROFILES_ACTIVE: test
+    depends_on:
+      - service-registry
+  user-service:
+    build:
+      context: ../../user-service
+    environment:
+      SPRING_PROFILES_ACTIVE: test
+    depends_on:
+      - config-server
+  api-gateway:
+    build:
+      context: ../../api-gateway
+    environment:
+      SPRING_PROFILES_ACTIVE: test
+    depends_on:
+      - user-service

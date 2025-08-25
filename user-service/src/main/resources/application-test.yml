@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/airline_user_test?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: airline
+    password: airline123
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+
+logging:
+  level:
+    com.airline.userservice: INFO

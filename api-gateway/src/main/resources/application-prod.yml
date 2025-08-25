@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: ${REDIS_PORT:6379}
+  cloud:
+    config:
+      uri: http://config-server:8888
+      fail-fast: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://service-registry:8761/eureka/
+
+logging:
+  level:
+    org.springframework.cloud.gateway: WARN
+    com.airline.apigateway: WARN

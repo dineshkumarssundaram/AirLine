@@ -1,0 +1,72 @@
+version: '3.8'
+services:
+  mysql-user:
+    extends:
+      file: ../docker-compose.yml
+      service: mysql-user
+  mysql-flight:
+    extends:
+      file: ../docker-compose.yml
+      service: mysql-flight
+  mysql-booking:
+    extends:
+      file: ../docker-compose.yml
+      service: mysql-booking
+  mysql-payment:
+    extends:
+      file: ../docker-compose.yml
+      service: mysql-payment
+  mysql-notification:
+    extends:
+      file: ../docker-compose.yml
+      service: mysql-notification
+  redis:
+    extends:
+      file: ../docker-compose.yml
+      service: redis
+  service-registry:
+    extends:
+      file: ../docker-compose.yml
+      service: service-registry
+  config-server:
+    extends:
+      file: ../docker-compose.yml
+      service: config-server
+  user-service:
+    extends:
+      file: ../docker-compose.yml
+      service: user-service
+  flight-service:
+    extends:
+      file: ../docker-compose.yml
+      service: flight-service
+  booking-service:
+    extends:
+      file: ../docker-compose.yml
+      service: booking-service
+  payment-service:
+    extends:
+      file: ../docker-compose.yml
+      service: payment-service
+  notification-service:
+    extends:
+      file: ../docker-compose.yml
+      service: notification-service
+  api-gateway:
+    extends:
+      file: ../docker-compose.yml
+      service: api-gateway
+  frontend:
+    extends:
+      file: ../docker-compose.yml
+      service: frontend
+networks:
+  airline-network:
+    driver: bridge
+volumes:
+  mysql_user_data:
+  mysql_flight_data:
+  mysql_booking_data:
+  mysql_payment_data:
+  mysql_notification_data:
+  redis_data:

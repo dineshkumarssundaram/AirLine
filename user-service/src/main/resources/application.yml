@@ -1,0 +1,119 @@
+spring:
+  application:
+    name: user-service
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:mysql://localhost:3306/airline_user?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: airline
+    password: airline123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+server:
+  port: 8081
+
+# Eureka Client Configuration
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+# Config Client Configuration
+spring:
+  cloud:
+    config:
+      uri: http://localhost:8888
+      fail-fast: true
+
+# Management Endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+# JWT Configuration
+jwt:
+  secret: your-super-secret-jwt-key-change-in-production
+  expiration: 86400000
+
+# Logging
+logging:
+  level:
+    com.airline.userservice: DEBUG
+    org.springframework.security: DEBUG
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+
+  datasource:
+    url: jdbc:mysql://mysql-user:3306/airline_user?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: airline
+    password: airline123
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://service-registry:8761/eureka/
+
+spring:
+  cloud:
+    config:
+      uri: http://config-server:8888
+
+logging:
+  level:
+    com.airline.userservice: INFO
+    org.springframework.security: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:mysql-user}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:airline_user}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:airline}
+    password: ${MYSQL_PASSWORD:airline123}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://service-registry:8761/eureka/
+
+spring:
+  cloud:
+    config:
+      uri: http://config-server:8888
+
+jwt:
+  secret: ${JWT_SECRET:your-super-secret-jwt-key-change-in-production}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+logging:
+  level:
+    com.airline.userservice: WARN
+    org.springframework.security: WARN
